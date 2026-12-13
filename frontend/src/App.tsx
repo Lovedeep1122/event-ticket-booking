@@ -2,10 +2,13 @@ import { useState } from "react";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Navbar } from "./components/Navbar";
 import { AuthModal } from "./components/AuthModal";
+import { EventsPage } from "./pages/EventsPage";
+import { MyBookingsPage } from "./pages/MyBookingsPage";
+import { AdminPage } from "./pages/AdminPage";
 import type { PageTab } from "./types";
 
 function AppShell() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const [activeTab, setActiveTab] = useState<PageTab>("events");
   const [authOpen, setAuthOpen] = useState(false);
 
@@ -18,18 +21,16 @@ function AppShell() {
       />
 
       <main className="mx-auto max-w-6xl px-4 py-8">
-        <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-          <h1 className="text-2xl font-bold text-slate-900">
-            {activeTab === "events" && "Upcoming Events"}
-            {activeTab === "bookings" && "My Bookings"}
-            {activeTab === "admin" && "Admin Event Management"}
-          </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            {user
-              ? `Signed in as ${user.name} (${user.role}). Ready for feature views.`
-              : "Sign in or register to book tickets and view your bookings."}
-          </p>
-        </div>
+        {activeTab === "events" && (
+          <EventsPage
+            onRequireAuth={() => setAuthOpen(true)}
+            onGoToBookings={() => setActiveTab("bookings")}
+          />
+        )}
+
+        {activeTab === "bookings" && user && <MyBookingsPage />}
+
+        {activeTab === "admin" && isAdmin && <AdminPage />}
       </main>
 
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
