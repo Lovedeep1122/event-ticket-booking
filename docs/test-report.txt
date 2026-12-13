@@ -1,0 +1,28 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mC:/Users/honey/OneDrive/Desktop/Event Ticket Booking System/event-ticket-booking/backend[39m
+
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/events/:id/book[2m > [22mbooks tickets, decrements seats atomically, and preserves price snapshot[33m 823[2mms[22m[39m
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/events/:id/book[2m > [22mrejects invalid ticket counts (zero, negative, or over limit)[33m 599[2mms[22m[39m
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/events/:id/book[2m > [22mrejects booking when requested tickets exceed available seats[33m 644[2mms[22m[39m
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/events/:id/book[2m > [22mrejects booking for an event that has already started[33m 589[2mms[22m[39m
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/events/:id/add-seats (Admin only)[2m > [22mallows an admin to add seats and rejects non-admin users[33m 627[2mms[22m[39m
+ [32m✓[39m tests/bookings.test.ts[2m > [22mBookings & Seat Management API[2m > [22mPOST /api/bookings/:id/cancel[2m > [22mallows the owner to cancel once and restores seats[33m 633[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mPOST /api/events (Admin only)[2m > [22mallows an admin to create a new event[33m 551[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mPOST /api/events (Admin only)[2m > [22mrejects unauthenticated requests with 401[33m 386[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mPOST /api/events (Admin only)[2m > [22mrejects non-admin users with 403[33m 344[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mPOST /api/events (Admin only)[2m > [22menforces unique eventCode with 409[33m 488[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mGET /api/events[2m > [22mreturns only upcoming events sorted by date ascending[33m 444[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mGET /api/events/search[2m > [22mfilters by name, category, venue, price range, and date[33m 398[2mms[22m[39m
+ [32m✓[39m tests/events.test.ts[2m > [22mEvents API (/api/events)[2m > [22mPUT & DELETE /api/events/:id (Admin only)[2m > [22mupdates an event and deletes it as admin[33m 389[2mms[22m[39m
+ [32m✓[39m tests/auth.test.ts[2m > [22mAuth API (/api/auth)[2m > [22mPOST /api/auth/register[2m > [22mregisters a new user and returns a JWT without exposing the password[32m 216[2mms[22m[39m
+ [32m✓[39m tests/auth.test.ts[2m > [22mAuth API (/api/auth)[2m > [22mPOST /api/auth/register[2m > [22mrejects duplicate email registration with 409[32m 103[2mms[22m[39m
+ [32m✓[39m tests/auth.test.ts[2m > [22mAuth API (/api/auth)[2m > [22mPOST /api/auth/register[2m > [22mrejects missing or invalid input with 400[32m 10[2mms[22m[39m
+ [32m✓[39m tests/auth.test.ts[2m > [22mAuth API (/api/auth)[2m > [22mPOST /api/auth/login[2m > [22mlogs in an existing user with valid credentials and returns a JWT[32m 166[2mms[22m[39m
+ [32m✓[39m tests/auth.test.ts[2m > [22mAuth API (/api/auth)[2m > [22mPOST /api/auth/login[2m > [22mrejects invalid password with 401[32m 177[2mms[22m[39m
+ [32m✓[39m tests/health.test.ts[2m > [22mGET /api/health[2m > [22mreturns 200 and status ok[32m 33[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m      Tests [22m [1m[32m19 passed[39m[22m[90m (19)[39m
+[2m   Start at [22m 18:19:35
+[2m   Duration [22m 12.20s[2m (transform 329ms, setup 0ms, collect 2.99s, tests 7.63s, environment 1ms, prepare 691ms)[22m
+
